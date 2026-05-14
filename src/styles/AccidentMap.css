@@ -1,0 +1,610 @@
+.accident-map-page {
+  padding: 24px;
+}
+
+.object-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.object-toolbar button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #222;
+  color: white;
+  cursor: pointer;
+}
+
+.accident-map-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  height: 620px;
+  background: #2f2f2f;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #1d1d1d;
+}
+.accident-map-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 950px;
+  height: 620px;
+  background: #2f2f2f;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #1d1d1d;
+}
+
+.intersection-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      transparent 0%,
+      transparent calc(50% - 135px),
+      #3f3f3f calc(50% - 135px),
+      #3f3f3f calc(50% + 135px),
+      transparent calc(50% + 135px),
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      transparent calc(50% - 135px),
+      #3f3f3f calc(50% - 135px),
+      #3f3f3f calc(50% + 135px),
+      transparent calc(50% + 135px),
+      transparent 100%
+    );
+}
+
+.intersection-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, transparent calc(50% - 135px), #e8e8e8 calc(50% - 135px), #e8e8e8 calc(50% - 131px), transparent calc(50% - 131px)),
+    linear-gradient(to right, transparent calc(50% + 131px), #e8e8e8 calc(50% + 131px), #e8e8e8 calc(50% + 135px), transparent calc(50% + 135px)),
+    linear-gradient(to bottom, transparent calc(50% - 135px), #e8e8e8 calc(50% - 135px), #e8e8e8 calc(50% - 131px), transparent calc(50% - 131px)),
+    linear-gradient(to bottom, transparent calc(50% + 131px), #e8e8e8 calc(50% + 131px), #e8e8e8 calc(50% + 135px), transparent calc(50% + 135px));
+}
+
+.lane-line.horizontal {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  border-top: 4px dashed rgba(255, 255, 255, 0.75);
+  transform: translateY(-50%);
+}
+
+.lane-line.vertical {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  border-left: 4px dashed rgba(255, 255, 255, 0.75);
+  transform: translateX(-50%);
+}
+
+.accident-object {
+  position: absolute;
+  width: 150px;
+  height: 85px;
+  transform: translate(-50%, -50%);
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  z-index: 10;
+}
+
+.accident-object:active {
+  cursor: grabbing;
+}
+
+.accident-object.selected {
+  outline: 3px solid #ffcc00;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.trash-zone {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 70px;
+  height: 70px;
+  background: rgba(255, 0, 0, 0.2);
+  border: 2px dashed red;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  z-index: 20;
+  transition: all 0.2s ease;
+}
+
+.trash-zone.active {
+  transform: scale(1.3);
+  background: rgba(255, 0, 0, 0.5);
+}
+
+.map-control-buttons {
+  margin-bottom: 12px;
+}
+
+.map-control-buttons button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #0066ff;
+  color: white;
+  cursor: pointer;
+}
+
+.map-control-buttons button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.path-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.path-line polyline {
+  fill: none;
+  stroke: #00ffcc;
+  stroke-width: 3;
+}
+
+.accident-object {
+  z-index: 10;
+  will-change: left, top, transform;
+}
+
+.top-car {
+  width: 135px;
+  height: 70px;
+  background: #d9362e;
+  border: 4px solid #111;
+  border-radius: 16px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.top-car::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  background: #9ed8ff;
+  border: 3px solid #111;
+  border-radius: 5px;
+}
+
+.top-car::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  background: #9ed8ff;
+  border: 3px solid #111;
+  border-radius: 5px;
+}
+
+.car-window {
+  display: none;
+}
+.timeline-panel {
+  max-width: 950px;
+  margin: 14px 0 12px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.timeline-range {
+  width: 100%;
+}
+
+.timeline-help {
+  max-width: 950px;
+  margin: 0 0 12px;
+  color: #555;
+  font-size: 14px;
+}
+
+.map-control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.keyframe-panel {
+  max-width: 950px;
+  margin: 0 0 12px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.keyframe-panel-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.keyframe-panel-header p {
+  margin: 6px 0 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.keyframe-panel-header button,
+.keyframe-time-button,
+.keyframe-delete-button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.keyframe-panel-header button {
+  background: #111;
+  color: white;
+  white-space: nowrap;
+}
+
+.keyframe-panel-header button:disabled,
+.keyframe-time-button:disabled,
+.keyframe-delete-button:disabled {
+  background: #ddd;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.keyframe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.keyframe-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 70px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #f5f5f5;
+}
+
+.keyframe-item.active {
+  outline: 2px solid #0066ff;
+  background: #eef4ff;
+}
+
+.keyframe-time-button {
+  background: #0066ff;
+  color: white;
+}
+
+.keyframe-delete-button {
+  background: #ff4d4d;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .keyframe-panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .keyframe-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+.accident-map-canvas.drawing-mode {
+  cursor: crosshair;
+}
+
+.accident-map-canvas.drawing-mode .accident-object {
+  pointer-events: none;
+}
+
+.path-line polyline.selected-path {
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+}
+
+.draft-path-line {
+  z-index: 7;
+}
+
+.draft-path-line line {
+  stroke: #ffcc00;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.drawing-guide {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: white;
+  font-size: 14px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.map-control-buttons button:nth-child(3) {
+  background: #111;
+}
+
+
+.map-control-buttons button:nth-child(4) {
+  background: #d9362e;
+}
+
+.map-control-buttons button:nth-child(5) {
+  background: #666;
+}
+
+.accident-map-canvas.collision-point-mode {
+  cursor: crosshair;
+}
+
+.accident-map-canvas.collision-point-mode .accident-object {
+  pointer-events: none;
+}
+
+.collision-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.collision-burst {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 40, 40, 0.82);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(255, 40, 40, 0.3);
+}
+
+.collision-label {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.collision-guide {
+  bottom: 62px;
+  background: rgba(180, 0, 0, 0.78);
+}
+
+
+.map-control-buttons button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.play-trail line,
+.draft-path-line line {
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play-trail {
+  z-index: 6;
+}
+
+.trail-car line {
+  stroke: #00d1ff;
+}
+
+.trail-person line {
+  stroke: #ffcc00;
+}
+
+.trail-motorcycle line {
+  stroke: #ff5a8a;
+}
+
+.trail-bicycle line {
+  stroke: #71f06f;
+}
+
+.trail-default line {
+  stroke: #b88cff;
+}
+
+.draft-path-line line {
+  stroke-width: 7;
+}
+
+.save-map-button {
+  background: #16a34a !important;
+}
+
+.map-back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #111;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.accident-object-static {
+  cursor: default;
+  pointer-events: none;
+}
+
+.accident-map-viewer-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+
+.accident-map-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.accident-map-viewer-header span {
+  color: #666;
+  font-size: 12px;
+}
+
+.accident-map-viewer-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #2f2f2f;
+}
+
+.accident-map-viewer-canvas {
+  transform-origin: top left;
+  border-radius: 12px;
+  border-width: 0;
+}
+
+.accident-map-viewer-canvas .trash-zone,
+.accident-map-viewer-canvas .drawing-guide {
+  display: none;
+}
+
+.accident-map-viewer-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.accident-map-viewer-controls button {
+  flex: 1;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.accident-map-viewer-controls button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.accident-map-viewer-controls button:nth-child(2) {
+  background: #111;
+}
+
+.viewer-collision-marker .collision-label {
+  font-size: 9px;
+}
+
+.accident-object.object-bus {
+  width: 215px;
+  height: 90px;
+}
+
+.top-bus {
+  width: 198px;
+  height: 68px;
+  background: #f59e0b;
+  border: 4px solid #111;
+  border-radius: 13px;
+  position: relative;
+  box-sizing: border-box;
+  box-shadow: inset 18px 0 0 rgba(255,255,255,0.18), inset -10px 0 0 rgba(0,0,0,0.08);
+}
+
+.top-bus::before,
+.top-bus::after,
+.bus-window {
+  content: "";
+  position: absolute;
+  top: 17px;
+  width: 28px;
+  height: 26px;
+  background: #9ed8ff;
+  border: 3px solid #111;
+  border-radius: 5px;
+}
+
+.top-bus::before {
+  left: 16px;
+}
+
+.top-bus::after {
+  right: 14px;
+}
+
+.bus-window.front {
+  left: 58px;
+}
+
+.bus-window.middle {
+  left: 96px;
+}
+
+.bus-window.rear {
+  left: 134px;
+}
+
+.trail-bus line {
+  stroke: #f59e0b;
+}

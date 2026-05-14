@@ -1,0 +1,259 @@
+.page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.upload-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+.card video {
+  width: 100%;
+  max-height: 400px;
+  background: black;
+}
+
+.content {
+  padding: 16px;
+}
+
+.content h2 {
+  margin: 0 0 8px;
+}
+
+.content p {
+  color: #555;
+}
+
+.empty {
+  text-align: center;
+  color: #888;
+  margin-top: 40px;
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.vote-preview {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.layout {
+  display: flex;
+}
+
+.sidebar {
+  .sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 72px;
+  height: 100vh;
+  background: white;
+  border-right: 1px solid #e5e7eb;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+}
+
+.side-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 24px;
+  color: #111827;
+}
+
+.side-icon:hover {
+  background: #f3f4f6;
+}
+
+.side-icon.plus {
+  background: #2563eb;
+  color: white;
+  font-size: 30px;
+}
+
+.main-content {
+  width: 100%;
+  margin-left: 72px;
+}
+.popular-posts-box {
+  margin-bottom: 20px;
+  padding: 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #fff7ed;
+}
+
+.popular-posts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.popular-posts-header span {
+  color: #9a3412;
+  font-size: 13px;
+}
+
+.popular-posts-list {
+  display: grid;
+  gap: 8px;
+}
+
+.popular-post-card {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  background: white;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #fed7aa;
+}
+
+.popular-post-card p {
+  margin: 4px 0 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.popular-rank {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f97316;
+  color: white;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.list-video-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  position: relative;
+}
+
+.list-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.list-video-empty {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.center-card {
+  outline: 2px solid #2563eb;
+  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+}
+
+.auto-play-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.88);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.list-author-overlay {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.48);
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+.list-author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0f5b78, #1d9ac0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: white;
+}
+
+/* step13: 리스트 작성자 프로필 클릭 */
+.list-author-overlay {
+  border: none;
+  cursor: pointer;
+  font: inherit;
+}
+
+.list-author-overlay:hover {
+  background: rgba(0, 0, 0, 0.68);
+}
